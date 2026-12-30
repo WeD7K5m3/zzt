@@ -167,6 +167,11 @@ export function ProjectPage() {
                           className={`h-full w-full ${
                             contain ? "object-contain p-5" : "object-cover"
                           }`}
+                          style={
+                            image.includes("portrait_cyber")
+                              ? { objectPosition: "50% 0%" }
+                              : undefined
+                          }
                         />
                       </figure>
                     );

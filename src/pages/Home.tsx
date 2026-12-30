@@ -140,7 +140,7 @@ export function Home() {
                 <h2 className="max-w-[760px] font-serif-cn text-[42px] leading-[1.08] tracking-[-0.045em] md:text-[64px]">
                   五本档案，
                   <br />
-                  十四件<span className="italic text-copper">作品。</span>
+                  十五件<span className="italic text-copper">作品。</span>
                 </h2>
               </div>
               <p className="max-w-[285px] text-[12px] leading-relaxed text-muted">
