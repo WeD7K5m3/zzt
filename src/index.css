@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --paper: 42 26% 96%;
+    --ink: 60 8% 7%;
+    --muted: 45 5% 42%;
+    --line: 45 8% 86%;
+    --accent: 17 55% 45%;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-family: "Inter Variable", "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "ss01" 1, "cv11" 1;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #b05b3b;
+    color: #f7f6f2;
+  }
+
+  a {
+    color: inherit;
+  }
+}
+
+@layer utilities {
+  .font-serif-display {
+    font-family: "Instrument Serif", ui-serif, Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .font-serif-cn {
+    font-family: "Noto Serif SC", "Instrument Serif", "Songti SC", SimSun, serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .hairline {
+    border-color: rgba(18, 18, 15, 0.12);
+  }
+
+  .photo-grade {
+    filter: saturate(0.88) contrast(1.02) brightness(0.99);
+  }
+
+  .grain {
+    position: relative;
+  }
+
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.11;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 34s linear infinite;
+}
+
+@keyframes softPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-soft-pulse {
+  animation: softPulse 3s ease-in-out infinite;
+}
+
+/* Let the specimen folder inherit the editorial type stack. */
+.gf-root {
+  font-family: "Inter Variable", "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif !important;
+}
+
+.gf-title {
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-weight: 500 !important;
+}
+
+.gf-meta {
+  font-family: "Inter Variable", "Inter", "Noto Sans SC", sans-serif !important;
+}
+
+/* Keep the social card stack visually anchored on paper. */
+.card-stack-stage {
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgba(255, 255, 255, 0.52), transparent 70%),
+    radial-gradient(80% 70% at 50% 100%, rgba(18, 18, 15, 0.06), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+  .animate-soft-pulse {
+    animation: none;
+  }
+}
