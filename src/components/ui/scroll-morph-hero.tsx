@@ -239,8 +239,6 @@ export default function ScrollMorphHero({ images = heroImages }: { images?: stri
   const contentY = useTransform(smoothMorph, [0.82, 1], [18, 0]);
   const cueOpacity = useTransform(smoothMorph, [0, 0.3], [1, 0]);
 
-  const minDimension = Math.min(containerSize.width, containerSize.height);
-
   return (
     <div ref={containerRef} className="relative h-full w-full overflow-hidden bg-[#F7F6F2]">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_0%,#FDFCF9_0%,#F7F6F2_45%,#F1EFE8_100%)]" />
@@ -321,15 +319,18 @@ export default function ScrollMorphHero({ images = heroImages }: { images?: stri
               };
             } else {
               const mobile = containerSize.width < 768;
-              const circleRadius = mobile
+              const circleRadiusX = mobile
                 ? containerSize.width * 0.51
-                : Math.min(minDimension * 0.37, 345);
+                : Math.min(containerSize.width * 0.28, containerSize.height * 0.62);
+              const circleRadiusY = mobile
+                ? containerSize.width * 0.51
+                : Math.min(containerSize.height * 0.34, 345);
               const circleScale = mobile ? 0.62 : 1;
               const circleAngle = (index / TOTAL_IMAGES) * 360;
               const circleRad = (circleAngle * Math.PI) / 180;
               const circlePos = {
-                x: Math.cos(circleRad) * circleRadius,
-                y: Math.sin(circleRad) * circleRadius,
+                x: Math.cos(circleRad) * circleRadiusX,
+                y: Math.sin(circleRad) * circleRadiusY,
                 rotation: circleAngle + 90,
               };
 
