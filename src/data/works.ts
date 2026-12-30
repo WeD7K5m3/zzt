@@ -69,7 +69,7 @@ export const categories: Category[] = [
     en: "Photography",
     description:
       "在行走、光线与人的停顿之间，收集看得更慢的瞬间。",
-    cover: "/works/photo_lake.jpg",
+    cover: "/works/portrait_blue_01.jpg",
     tone: "light",
     art: "glacier",
   },
@@ -305,6 +305,28 @@ export const projects: Project[] = [
     cover: "/works/motion_kai.jpg",
     images: ["/works/motion_kai.jpg"],
     accent: "#2ea9b8",
+  },
+  {
+    slug: "portrait",
+    title: "角色肖像",
+    en: "Character Portraits",
+    category: "photo",
+    year: "2025—2026",
+    kind: "摄影 / 角色人像",
+    summary: "在妆造、光线与角色之间，寻找一次短暂的对视。",
+    description:
+      "一组以角色造型为对象的人像练习。从柔光室内的回望，到俯拍视角下的服装层次，再到硬光棚景里的动作张力，尝试让角色不只是被扮演的形象，而是在镜头前重新拥有自己的目光。",
+    role: ["人像摄影", "取景构图", "色彩", "后期"],
+    facts: ["角色人像", "室内 / 棚拍", "色彩"],
+    cover: "/works/portrait_blue_01.jpg",
+    images: [
+      "/works/portrait_blue_01.jpg",
+      "/works/portrait_blue_02.jpg",
+      "/works/portrait_orange.jpg",
+      "/works/portrait_cyber.jpg",
+    ],
+    accent: "#8a6d78",
+    featured: true,
   },
   {
     slug: "water",
